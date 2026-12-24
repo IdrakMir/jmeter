@@ -20,12 +20,13 @@ run() { # имя, план, режим, параметры...
 }
 
 case "$SUITE" in
+  simple)   run simple   00-simple.jmx     func "$@" ;;
   public)   run public   01-public.jmx     func "$@" ;;
   customer) run customer 02-customer.jmx   func "$@" ;;
   load)     run load     03-load.jmx       load -Jthreads=10 -Jramp=5  -Jduration=40 "$@" ;;
   stress)   run stress   03-load.jmx       load -Jthreads=40 -Jramp=15 -Jduration=45 "$@" ;;
   spike)    run spike    03-load.jmx       load -Jthreads=50 -Jramp=2  -Jduration=20 "$@" ;;
   flash)    run flash    04-flash-sale.jmx func "$@" ;;
-  gui)      "$JMETER" -t "tests/${1:-01-public.jmx}" ;;
-  *) echo "Наборы: public | customer | load | stress | spike | flash | gui [файл.jmx]"; exit 2 ;;
+  gui)      "$JMETER" -t "tests/${1:-00-simple.jmx}" ;;
+  *) echo "Наборы: simple | public | customer | load | stress | spike | flash | gui [файл.jmx]"; exit 2 ;;
 esac

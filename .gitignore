@@ -3,3 +3,4 @@ results/
 *.jtl
 *.log
 .DS_Store
+apache-jmeter-5.6.3/backups/

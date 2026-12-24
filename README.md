@@ -12,6 +12,20 @@
 2. Откройте «Дерево результатов (для GUI)» в списке слева.
 3. Щёлкните тест и посмотрите вкладки Request и Response data.
 
+Все запросы идут на `https://desktop-99sc977.taile17cbf.ts.net:8443`:
+
+| Тест | Запрос | Ждём код | Ждём в ответе |
+|---|---|---|---|
+| 1. Главная страница | `GET /` | 200 | `QA Practice Shop` |
+| 2. Список товаров | `GET /api/products` | 200 | `"items"` |
+| 3. Один товар | `GET /api/products/1` | 200 | `Wireless Mouse M1` |
+| 4. Поиск товара | `GET /api/products?search=mouse` | 200 | `Mouse` |
+| 5. Товара не существует | `GET /api/products/999999` | 404 | `Product not found` |
+| 6. Корзина без входа | `GET /api/cart` | 401 | `Authentication required` |
+
+В JMeter адрес разбит на поля: Protocol, Server Name, Port Number и Path.
+В наборе `simple` он записан в самих запросах, поэтому параметр `-Jhost` на него не действует.
+
 Задания:
 
 1. В тесте 3 замените в пути `1` на `2`. Почему тест стал красным? Исправьте проверку текста.

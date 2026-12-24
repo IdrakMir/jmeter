@@ -1,0 +1,5 @@
+tools/
+results/
+*.jtl
+*.log
+.DS_Store
